@@ -166,7 +166,7 @@ Access Grafana at: `http://localhost:3000`
 │   ├── grafana-values.yaml    # Helm values for Grafana configuration
 │   └── dashboard.json          # Pre-configured dashboard
 └── k8s/
-    └── deployment.yaml         # Application deployment, service et ServiceMonitor 
+    └── spring-deployment.yaml         # Application deployment, service et ServiceMonitor 
 ```
 
 ## Useful Commands
