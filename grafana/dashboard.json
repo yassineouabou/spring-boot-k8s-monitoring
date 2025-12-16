@@ -1,0 +1,274 @@
+{
+  "id": null,
+  "title": "Spring Boot Pod-aware Monitoring",
+  "tags": ["spring-boot","prometheus","jvm","cpu","http","kubernetes"],
+  "timezone": "browser",
+  "schemaVersion": 36,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "gauge",
+      "title": "JVM Heap Memory Used (MB) - Total",
+      "gridPos": {"x":0,"y":0,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(jvm_memory_used_bytes{area=\"heap\"}) by (pod) / 1024 / 1024","legendFormat":"{{pod}}"}],
+      "options": {
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decmbytes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 512, "color": "yellow"},
+              {"value": 1024, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "JVM Non-Heap Memory Used (MB) - Total",
+      "gridPos": {"x":6,"y":0,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(jvm_memory_used_bytes{area=\"nonheap\"}) by (pod) / 1024 / 1024","legendFormat":"{{pod}}"}],
+      "options": {
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decmbytes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 256, "color": "yellow"},
+              {"value": 512, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "JVM Memory Committed (MB)",
+      "gridPos": {"x":0,"y":4,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(jvm_memory_committed_bytes) by (pod) / 1024 / 1024","legendFormat":"{{pod}}"}],
+      "options": {
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decmbytes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 1024, "color": "yellow"},
+              {"value": 2048, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "JVM Memory Max (MB)",
+      "gridPos": {"x":6,"y":4,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(jvm_memory_max_bytes) by (pod) / 1024 / 1024","legendFormat":"{{pod}}"}],
+      "options": {
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decmbytes",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 2048, "color": "yellow"},
+              {"value": 4096, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "CPU Process Usage (%)",
+      "gridPos": {"x":0,"y":8,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"avg(process_cpu_usage) by (pod) * 100","legendFormat":"{{pod}}"}],
+      "options": {
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 50, "color": "yellow"},
+              {"value": 80, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "System CPU Usage (%)",
+      "gridPos": {"x":6,"y":8,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"avg(system_cpu_usage) by (pod) * 100","legendFormat":"{{pod}}"}],
+      "options": {
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 50, "color": "yellow"},
+              {"value": 80, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "Total CPU Count",
+      "gridPos": {"x":0,"y":12,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(system_cpu_count)","legendFormat":"CPU Count"}],
+      "options": {
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "CPU Process Usage Trend",
+      "gridPos": {"x":6,"y":12,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"avg(process_cpu_usage) by (pod) * 100","legendFormat":"{{pod}}"}],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 20,
+            "gradientMode": "scheme"
+          },
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 50, "color": "yellow"},
+              {"value": 80, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "graph",
+      "title": "HTTP Requests / Second",
+      "gridPos": {"x":0,"y":16,"w":12,"h":6},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(rate(http_server_requests_seconds_count[1m])) by (pod, uri, method)","legendFormat":"{{pod}} {{method}} {{uri}}"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "JVM Heap Memory Trend",
+      "gridPos": {"x":0,"y":22,"w":12,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(jvm_memory_used_bytes{area=\"heap\"}) by (pod) / 1024 / 1024","legendFormat":"{{pod}}"}],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 20,
+            "gradientMode": "scheme"
+          },
+          "unit": "decmbytes",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 512, "color": "yellow"},
+              {"value": 1024, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "graph",
+      "title": "Active HTTP Requests",
+      "gridPos": {"x":0,"y":26,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(http_server_requests_active) by (pod)","legendFormat":"{{pod}}"}]
+    },
+    {
+      "type": "graph",
+      "title": "Peak HTTP Requests",
+      "gridPos": {"x":6,"y":26,"w":6,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(http_server_requests_max) by (pod)","legendFormat":"{{pod}}"}]
+    },
+    {
+      "type": "graph",
+      "title": "HTTP Request Exceptions",
+      "gridPos": {"x":0,"y":30,"w":12,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(http_server_requests_exception) by (pod)","legendFormat":"{{pod}}"}]
+    },
+    {
+      "type": "graph",
+      "title": "Custom Metric: Items in Memory",
+      "gridPos": {"x":0,"y":34,"w":12,"h":4},
+      "datasource": "Prometheus",
+      "targets":[{"expr":"sum(custom_items_count) by (pod)","legendFormat":"{{pod}}"}]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# grafana-values.yaml
+grafana:
+  enabled: true
+  adminUser: admin
+  adminPassword: admin
+  service:
+    type: NodePort
+    nodePort: 30000
+
+  # Using environment variables with secret references
+  env:
+    GF_SMTP_ENABLED: "true"
+    GF_SMTP_HOST: "smtp.gmail.com:587"
+    GF_SMTP_FROM_ADDRESS: "your_email"
+    GF_SMTP_FROM_NAME: "Grafana"
+    GF_SMTP_SKIP_VERIFY: "false"
+
+  envValueFrom:
+    GF_SMTP_USER:
+      secretKeyRef:
+        name: grafana-smtp
+        key: smtp_user
+    GF_SMTP_PASSWORD:
+      secretKeyRef:
+        name: grafana-smtp
+        key: smtp_password
